@@ -114,3 +114,44 @@
 2026-12-01 12:14:30 | INFO     | httpx2 | HTTP Request: POST http://testserver/predict "HTTP/1.1 422 Unprocessable Content"
 2026-12-01 12:14:30 | INFO     | httpx2 | HTTP Request: POST http://testserver/predict "HTTP/1.1 422 Unprocessable Content"
 2026-12-01 12:14:30 | INFO     | __main__ | Saved API examples to api_examples.json
+2026-12-01 12:54:32 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '2018-10-02 08:00', 'weather_main': 'Clear', 'temp_c': 12.0}
+2026-12-01 12:54:32 | INFO     | part3_machine_learning.api | Prediction 2018-10-02 08:00 -> 5900 vehicles (High)
+2026-12-01 12:55:58 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '2018-10-02 03:00', 'weather_main': 'Clear', 'temp_c': None}
+2026-12-01 12:55:58 | INFO     | part3_machine_learning.api | Prediction 2018-10-02 03:00 -> 351 vehicles (Low)
+2026-12-01 12:57:36 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '2018-10-02 03:00', 'weather_main': 'Clear', 'temp_c': None}
+2026-12-01 12:57:36 | INFO     | part3_machine_learning.api | Prediction 2018-10-02 03:00 -> 351 vehicles (Low)
+2026-12-01 13:05:44 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '2018-10-02 03:00', 'weather_main': 'Clear', 'temp_c': None}
+2026-12-01 13:05:44 | INFO     | part3_machine_learning.api | Prediction 2018-10-02 03:00 -> 351 vehicles (Low)
+2026-12-01 13:07:52 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '2018-12-25 08:00', 'weather_main': 'Snow', 'temp_c': -8.0}
+2026-12-01 13:07:52 | INFO     | part3_machine_learning.api | Prediction 2018-12-25 08:00 -> 709 vehicles (Low)
+2026-12-01 13:09:26 | INFO     | part3_machine_learning.api | POST /recommend {'date': '2018-10-02', 'earliest': 6, 'latest': 10, 'window': 1, 'weather_main': 'Clear', 'temp_c': None}
+2026-12-01 13:09:26 | INFO     | part3_machine_learning.recommender | Recommendation for 2018-10-02 (Clear, weekday): best 10:00-11:00, 30% below busiest
+2026-12-01 13:11:34 | INFO     | part3_machine_learning.api | POST /recommend {'date': '2018-11-14', 'earliest': 6, 'latest': 10, 'window': 1, 'weather_main': 'Squall', 'temp_c': None}
+2026-12-01 13:11:34 | WARNING  | part3_machine_learning.recommender | Low support for Squall on a weekday between 06:00 and 10:00: 0 past hours (minimum 30)
+2026-12-01 13:11:34 | INFO     | part3_machine_learning.recommender | Recommendation for 2018-11-14 (Squall, weekday): best 10:00-11:00, 28% below busiest
+2026-12-01 13:16:07 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '02/10/2018 8am', 'weather_main': 'Clear', 'temp_c': None}
+2026-12-01 13:16:07 | ERROR    | part3_machine_learning.api | Invalid date_time '02/10/2018 8am'
+2026-12-01 13:19:21 | INFO     | part3_machine_learning.api | POST /recommend {'date': '2018-10-02', 'earliest': 8, 'latest': 9, 'window': 3, 'weather_main': 'Clear', 'temp_c': None}
+2026-12-01 13:19:21 | ERROR    | part3_machine_learning.api | Invalid recommendation request: A 3-hour window does not fit between 8:00 and 9:59
+2026-12-01 13:21:53 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '2018-10-02 08:00', 'weather_main': 'Clear', 'temp_c': 12.0}
+2026-12-01 13:21:53 | INFO     | part3_machine_learning.api | Prediction 2018-10-02 08:00 -> 5900 vehicles (High)
+2026-12-01 13:22:14 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '2018-10-02 03:00', 'weather_main': 'Clear', 'temp_c': None}
+2026-12-01 13:22:14 | INFO     | part3_machine_learning.api | Prediction 2018-10-02 03:00 -> 351 vehicles (Low)
+2026-12-01 13:25:10 | INFO     | httpx2 | HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+2026-12-01 13:25:10 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '2018-10-02 08:00', 'weather_main': 'Clear', 'temp_c': 12.0}
+2026-12-01 13:25:10 | INFO     | part3_machine_learning.api | Prediction 2018-10-02 08:00 -> 5900 vehicles (High)
+2026-12-01 13:25:10 | INFO     | httpx2 | HTTP Request: POST http://testserver/predict "HTTP/1.1 200 OK"
+2026-12-01 13:25:10 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '2018-10-02 03:00', 'weather_main': 'Clear', 'temp_c': None}
+2026-12-01 13:25:10 | INFO     | part3_machine_learning.api | Prediction 2018-10-02 03:00 -> 351 vehicles (Low)
+2026-12-01 13:25:10 | INFO     | httpx2 | HTTP Request: POST http://testserver/predict "HTTP/1.1 200 OK"
+2026-12-01 13:25:10 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '2018-12-25 08:00', 'weather_main': 'Snow', 'temp_c': -8.0}
+2026-12-01 13:25:10 | INFO     | part3_machine_learning.api | Prediction 2018-12-25 08:00 -> 709 vehicles (Low)
+2026-12-01 13:25:10 | INFO     | httpx2 | HTTP Request: POST http://testserver/predict "HTTP/1.1 200 OK"
+2026-12-01 13:25:10 | INFO     | part3_machine_learning.api | POST /recommend {'date': '2018-10-02', 'earliest': 6, 'latest': 10, 'window': 1, 'weather_main': 'Clear', 'temp_c': None}
+2026-12-01 13:25:10 | INFO     | part3_machine_learning.recommender | Recommendation for 2018-10-02 (Clear, weekday): best 10:00-11:00, 30% below busiest
+2026-12-01 13:25:10 | INFO     | httpx2 | HTTP Request: POST http://testserver/recommend "HTTP/1.1 200 OK"
+2026-12-01 13:25:10 | INFO     | part3_machine_learning.api | POST /predict {'date_time': '02/10/2018 8am', 'weather_main': 'Clear', 'temp_c': None}
+2026-12-01 13:25:10 | ERROR    | part3_machine_learning.api | Invalid date_time '02/10/2018 8am'
+2026-12-01 13:25:10 | INFO     | httpx2 | HTTP Request: POST http://testserver/predict "HTTP/1.1 422 Unprocessable Content"
+2026-12-01 13:25:10 | INFO     | httpx2 | HTTP Request: POST http://testserver/predict "HTTP/1.1 422 Unprocessable Content"
+2026-12-01 13:25:10 | INFO     | __main__ | Saved API examples to api_examples.json
