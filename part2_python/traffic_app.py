@@ -243,6 +243,10 @@ def main(argv=None) -> int:
         logger.error("Processed data not found. Run the pipeline and feature_engineering first.")
         return 1
 
+    # Some Windows consoles and redirected output cannot show every character
+    # (for example "°"). Replace those instead of stopping with an error.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
     try:
         args.func(df, args)
     except UserInputError as exc:

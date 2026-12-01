@@ -12,3 +12,7 @@
 2026-11-23 19:49:03 | ERROR    | __main__ | Invalid input for 'query': Invalid date/time '2017-13-01 8am'. Use the format YYYY-MM-DD HH:MM, e.g. 2017-06-01 08:00
 2026-11-26 17:28:00 | INFO     | __main__ | Command 'compare' invoked with arguments {}
 2026-11-26 17:28:01 | INFO     | __main__ | compare answered
+2026-12-01 11:26:36 | INFO     | __main__ | Command 'compare' invoked with arguments {}
+2026-12-01 11:26:36 | INFO     | __main__ | compare answered
+2026-12-01 12:09:34 | INFO     | __main__ | Command 'compare' invoked with arguments {}
+2026-12-01 12:09:34 | INFO     | __main__ | compare answered

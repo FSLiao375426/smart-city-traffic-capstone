@@ -27,6 +27,18 @@ smart-city-traffic-capstone/
 └── requirements-lock.txt     # exact versions used for the committed results
 ```
 
+## What is not in the repository, and how to regenerate it
+
+Every result, log, figure, report and the deployed models are committed, so the work can be reviewed without running anything. Three kinds of file are deliberately left out because they are large and rebuilt exactly from committed code and data:
+
+| Not committed | Why | How to regenerate |
+| --- | --- | --- |
+| `data/processed/traffic_clean.csv`, `traffic_features.csv` | Pipeline outputs (about 16 MB together) | `python -m part2_python.pipeline` then `python -m part2_python.feature_engineering` |
+| `part1_data_analytics/traffic.db` | SQLite database built from the raw and cleaned data. The queries themselves are in `sql/traffic_analysis.sql` | `python -m part1_data_analytics.load_sqlite` |
+| Random forest model files | About 105 MB, over GitHub's 100 MB file limit. Its parameters and scores are in MLflow and `supervised_results.json` | `python -m part3_machine_learning.supervised` (refits it in about a minute) |
+
+`python run_all.py` regenerates all three. The MLflow store records artifact paths on the machine that produced them, so on another computer the MLflow interface shows every run, parameter and metric, while opening a stored model file needs the models to be retrained there.
+
 ## Versions
 
 | Version | Git tag | What it is |

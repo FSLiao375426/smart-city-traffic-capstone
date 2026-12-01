@@ -17,6 +17,7 @@ api.log). This script writes a short summary of the run to run_all.log.
 
 import argparse
 import logging
+import os
 import subprocess
 import sys
 import time
@@ -48,12 +49,27 @@ STEPS = [
 ]
 
 
+def child_env() -> dict:
+    """Environment for every step: UTF-8 output on any system.
+
+    Output captured through a pipe uses the system code page on Windows
+    (often cp1252), which has no "█" for the recommender's bar chart, so a
+    step that runs fine in the terminal would fail here. Forcing UTF-8 makes
+    the run identical on Windows, macOS and Linux.
+    """
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
+    return env
+
+
 def run_step(number: int, total: int, description: str, module: str, args: list) -> float:
     """Run one step as `python -m module args`; raise RuntimeError if it fails."""
     command = [sys.executable, "-m", module, *args]
     logger.info("[%d/%d] %s: %s", number, total, description, " ".join(["python -m", module, *args]))
     start = time.perf_counter()
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
+                            encoding="utf-8", errors="replace", env=child_env())
     seconds = time.perf_counter() - start
     if result.returncode != 0:
         tail = "\n".join((result.stderr or result.stdout).strip().splitlines()[-15:])

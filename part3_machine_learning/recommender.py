@@ -182,6 +182,10 @@ def main(argv=None) -> int:
     except FileNotFoundError:
         logger.error("Model not found. Run 'python -m part3_machine_learning.supervised' first.")
         return 1
+    # Some Windows consoles and redirected output cannot show every character
+    # (for example "█" or "°"). Replace those instead of stopping with an error.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
     print(f"\n{r['recommendation']}\n")
     print("  Hourly forecast in your range:")
     for h in range(args.earliest, args.latest + 1):
